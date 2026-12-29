@@ -1,0 +1,3 @@
+{"expo":{"name":"FixLink","slug":"fixlink","version":"1.0.0","orientation":"portrait","plugins":["expo-secure-store","@config-plugins/react-native-webrtc"],
+"ios":{"bundleIdentifier":"com.yourcompany.fixlink","infoPlist":{"NSCameraUsageDescription":"Not used","NSMicrophoneUsageDescription":"Not used"}},
+"android":{"package":"com.yourcompany.fixlink","permissions":["FOREGROUND_SERVICE","FOREGROUND_SERVICE_MEDIA_PROJECTION"]}}}
