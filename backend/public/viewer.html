@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>FixLink Viewer</title><style>body{margin:0;background:#000;color:#9fe;font:14px system-ui}video{width:100vw;height:calc(100vh - 36px);object-fit:contain;background:#000}#s{height:36px;line-height:36px;padding:0 12px}</style></head>
+<body><div id="s">Connecting…</div><video id="v" autoplay playsinline></video>
+<script>
+// Technician viewer. Open /viewer.html?code=123456 after logging in (token in localStorage "fl_token").
+const q=new URLSearchParams(location.search),code=q.get('code'),tok=localStorage.getItem('fl_token'),S=m=>document.getElementById('s').textContent=m;
+const ws=new WebSocket((location.protocol==='https:'?'wss':'ws')+'://'+location.host+'/ws?token='+tok+'&code='+code);
+const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+pc.ontrack=e=>{document.getElementById('v').srcObject=e.streams[0];S('Live: viewing client screen')};
+pc.onicecandidate=e=>e.candidate&&ws.send(JSON.stringify({type:'ice',c:e.candidate}));
+ws.onopen=()=>S('Waiting for client to share…');ws.onclose=e=>S('Disconnected '+(e.reason||''));
+ws.onmessage=async e=>{const m=JSON.parse(e.data);
+ if(m.type==='offer'){await pc.setRemoteDescription(m.sdp);const a=await pc.createAnswer();await pc.setLocalDescription(a);ws.send(JSON.stringify({type:'answer',sdp:a}))}
+ else if(m.type==='ice')pc.addIceCandidate(m.c);else if(m.type==='bye')S('Client stopped sharing')};
+</script></body></html>
