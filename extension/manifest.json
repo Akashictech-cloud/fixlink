@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"FixLink Screen Share","version":"1.0.0","description":"Share your screen with a FixLink technician","permissions":["desktopCapture","storage","tabs"],"host_permissions":["https://fixlink-api.onrender.com/*"],"action":{"default_popup":"popup.html"}}
