@@ -1,0 +1,1 @@
+document.getElementById('share').onclick=async()=>{const token=document.getElementById('token').value,code=document.getElementById('code').value;chrome.storage.local.set({token,code});document.getElementById('status').textContent='Open the FixLink share page to continue.';chrome.tabs.create({url:chrome.runtime.getURL('share.html')})};
